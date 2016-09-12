@@ -23,7 +23,7 @@ This is an event instruction. BetonQuest will use it to determine what type of e
 
 Let's create another event, more complicated one. `teleport` seems complicated enough. As you can read in the _Events list_, it needs a single argument, the location. Press F3 and check out your current location (it's shown on the left, three numbers, `x`, `y` and `z`). Now add in _events.yml_ another line:
 
-    bar: location 100;200;300;world
+    bar: teleport 100;200;300;world
 
 and replace `100` with your `x` coordinate, `200` with `y` and `300` with `z`. `world` needs to be replaced with your current world's name. Save the file, reload the plugin and run this event with a command described before. It should teleport you to the location you have specified.
 
