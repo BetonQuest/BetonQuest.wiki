@@ -138,6 +138,12 @@ This condition will return true only if there is a specified amount (or more) of
 
 **Example**: `monsters ZOMBIE:2 100;200;300;world;10 name:Deamon`
 
+## Objective: `objective`
+
+This conditions is very simple: it's true only when the player has an active objective. The only argument is the name of the objective, as defined in _objectives.yml_.
+
+**Example**: `objective wood`
+
 ## Check conditions: `check`
 
 This condition allow for specifying multiple instruction strings in one, longer string. Each instruction must be started with `^` character and no other dividers should be used. The condition will be met if all inner conditions are met. It's not the same as `and` condition, because you can specify an instruction string, not a condition name.
