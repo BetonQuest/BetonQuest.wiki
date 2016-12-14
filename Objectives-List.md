@@ -68,7 +68,7 @@ This objective is just a long, persistent delay for firing events. It will run o
 
 Delay has two properties, `left` and `date`. The first one will show how much time needs to pass before the delay is completed (i.e. `23 days, 5 hours and 45 minutes`), the second one will show a date of completing the objective formatted using `date_format` setting in _config.yml_ (it will look like the one above every journal entry).
 
-**Example**: `delay 1440 events:!event1,event2`
+**Example**: `delay 1440 events:event1,event2`
 
 ## Arrow Shooting: `arrow`
 
