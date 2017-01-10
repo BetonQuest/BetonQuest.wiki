@@ -1,3 +1,21 @@
+Skip to content
+This repository
+Search
+Pull requests
+Issues
+Gist
+ @Co0sh
+ Unwatch 16
+  Unstar 38
+  Fork 23 Co0sh/BetonQuest
+ Code  Issues 38  Pull requests 0  Projects 1  Wiki  Pulse  Graphs  Settings
+ Delete Page Page History New Page
+Editing Commands and permissions
+ 
+Commands and permissions
+Write  Preview
+h1 h2 h3      B i        Edit mode:  
+
 # Commands and permissions
 
 ## Commands
@@ -6,23 +24,23 @@
 * **/backpack** - opens the backpack
 * **/q** - lists all available admin commands
 * **/q reload** - reloads the plugin
-* **/q objectives \<playerName\> [list/add/del] [instruction]** - shows player's currently active objectives
-* **/q tags \<playerName\> [list/add/del] [tag]** - lists all player's tags
-* **/q points \<playerName\> [list/add/del] [category] [amount]** - lists all player's points in all categories
-* **/q journal \<playerName\> [list/add/del] [package.pointer] [date]** - lists 
-* **/q event \<playerName\> \<package.eventID\>** - fires an event for the player
-* **/q condition \<playerName\> \<package.conditionID\>** - shows if the player meet specified condition or not
-* **/q item \<package.itemID\>** - creates an item based on what you're holding in hand
-* **/q give \<package.itemID\>** - gives you an item defined in the configuration
-* **/q config \<set/add/read\> \<path\> [value]** - sets, adds or reads values from configuration
-* **/q purge \<playerName\>** - deletes all player's data from the database
-* **/q rename \<tag/point/objective/entry\> <oldName> <newName>** - renames all specified things in the database
-* **/q delete \<tag/point/objective/entry\> <name>** - deletes all specified things in the database
+* **/q objectives {playerName} [list/add/del] [instruction]** - shows player's currently active objectives
+* **/q tags {playerName} [list/add/del] [tag]** - lists all player's tags
+* **/q points {playerName} [list/add/del] [category] [amount]** - lists all player's points in all categories
+* **/q journal {playerName} [list/add/del] [package.pointer] [date]** - lists 
+* **/q event {playerName} {package.eventID}** - fires an event for the player
+* **/q condition {playerName} {package.conditionID}** - shows if the player meet specified condition or not
+* **/q item {package.itemID}** - creates an item based on what you're holding in hand
+* **/q give {package.itemID}** - gives you an item defined in the configuration
+* **/q config {set/add/read} {path} [value]** - sets, adds or reads values from configuration
+* **/q purge {playerName}** - deletes all player's data from the database
+* **/q rename {tag/point/objective/entry} {oldName} {newName}** - renames all specified things in the database
+* **/q delete {tag/point/objective/entry} {name}** - deletes all specified things in the database
 * **/q backup** - creates a backup of configuration files and database
 * **/q update** - updates the plugin to the newest release available. If you want to update to a development version instead, add `--dev` argument at the end of the command.
-* **/q create \<package\>**: creates new package with given name, filled with default quest
-* **/q vector \<packname.variable\> \<newvariable\>**: calculates the vector from first location variable to you position and saves it as second variable
-* **/questlang \<lang\>** - changes the language for the player (and globally if used from console). `default` language will use the language defined in _config.yml_.
+* **/q create {package}**: creates new package with given name, filled with default quest
+* **/q vector {packname.variable} {newvariable}**: calculates the vector from first location variable to you position and saves it as second variable
+* **/questlang {lang}** - changes the language for the player (and globally if used from console). `default` language will use the language defined in _config.yml_.
 
 ## Aliases
 
@@ -88,3 +106,10 @@ Update command ('`/q update`') will try to download the newest version of the pl
 Using '`/q create beton`' command you will create new package named '`beton`'. It will contain the default quest.
 
 The `/q vector` command allows you to create vector variables from the specified in first argument location variable to your position. The result will be saved to the "vectors.{second argument}" variable.
+
+Edit Message
+
+Write a small message here explaining this change. (Optional)
+Save Page
+Contact GitHub API Training Shop Blog About
+© 2017 GitHub, Inc. Terms Privacy Security Status Help
