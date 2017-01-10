@@ -1,21 +1,3 @@
-Skip to content
-This repository
-Search
-Pull requests
-Issues
-Gist
- @Co0sh
- Unwatch 16
-  Unstar 38
-  Fork 23 Co0sh/BetonQuest
- Code  Issues 38  Pull requests 0  Projects 1  Wiki  Pulse  Graphs  Settings
- Delete Page Page History New Page
-Editing Commands and permissions
- 
-Commands and permissions
-Write  Preview
-h1 h2 h3      B i        Edit mode:  
-
 # Commands and permissions
 
 ## Commands
@@ -106,10 +88,3 @@ Update command ('`/q update`') will try to download the newest version of the pl
 Using '`/q create beton`' command you will create new package named '`beton`'. It will contain the default quest.
 
 The `/q vector` command allows you to create vector variables from the specified in first argument location variable to your position. The result will be saved to the "vectors.{second argument}" variable.
-
-Edit Message
-
-Write a small message here explaining this change. (Optional)
-Save Page
-Contact GitHub API Training Shop Blog About
-© 2017 GitHub, Inc. Terms Privacy Security Status Help
