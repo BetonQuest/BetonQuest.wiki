@@ -2,11 +2,11 @@
 
 ## Location: `location`
 
-This objective completes when player moves in specified range of specified location and meets all conditions. The first argument after objective's name must be location written like `100;200;300;world;5` where 100 is X coordinate, 200 is Y, 300 is Z, world is name of a world and 5 is required range. All conditions and events must be passed after location argument. Coordinates must be valid doubles (floating point must be dot) and world must be name of a loaded world.
+This objective completes when player moves in specified range of specified location and meets all conditions. The first argument after objective's name must be location, the second - radius around the location. It can be a variable.
 
-Location objective contains one property, `location`. It's a string formatted like `X: 100, Y: 200, Z:300`. It does not show the radius.
+Location objective contains one property, `location`. It's a string formatted like `X: 100, Y: 200, Z:300`.
 
-**Example**: `location 100;200;300;world;5 condition:test1,!test2 events:test1,test2`
+**Example**: `location 100;200;300;world 5 condition:test1,!test2 events:test1,test2`
 
 ## Block: `block`
 
@@ -18,7 +18,7 @@ This objective has two properties, `amount` and `left`. Amount is current amount
 
 ## Mob Kill: `mobkill`
 
-The player must kill specified amount of mobs You must specify mob type first and then amount. You can find possible mob types here: [mob types](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html). Additionally you can specify names for mobs with `name:Uber_Zombie`, so only killing properly named mobs counts. All `_` are replaced with spaces, so in this example you would have to kill 5 zombies with "Uber Zombie" above their heads. You can also specify `notify` keyword to display messages to the player each time he kills a mob.
+The player must kill specified amount of mobs You must specify mob type first and then amount. You can find possible mob types here: [mob types](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html). Additionally you can specify names for mobs with `name:Uber_Zombie`, so only killing properly named mobs counts. All `_` are replaced with spaces, so in this example you would have to kill 5 zombies with "Uber Zombie" above their heads. You can also specify `notify` keyword to display messages to the player each time he kills a mob. If you want to accept only mobs marked with `spawn` event, use `marked:` argument followed by the keyword used in that event.
 
 This objective also has two properties, `amount` and `left`. Amount is current amount of killed mobs, left is amount needed to complete the objective.
 
@@ -26,25 +26,25 @@ This objective also has two properties, `amount` and `left`. Amount is current a
 
 ## Action: `action`
 
-This objective completes when player clicks on given block type. This can be further limited by location condition and item in hand condition. First argument is type of the click, it can be right, left or any. Next is block type, optionally with data value after colon. You can also specify `loc:` argument, followed by standard location format with additional range number, just like in location objective. It will define where the clicked block needs to be, as opposed to "where you must be" in location condition. If you add argument `cancel`, the click will be canceled (chest will not open etc.)
+This objective completes when player clicks on given block type. This can be further limited by location condition and item in hand condition. First argument is type of the click, it can be right, left or any. Next is block type, optionally with data value after colon. You can also specify `loc:` argument, followed by standard location format and `range:` followed by a number (or variable). It will define where the clicked block needs to be, as opposed to "where you must be" in location condition. If you add argument `cancel`, the click will be canceled (chest will not open, button will not be pressed etc.)
 
 Action objective contains one property, `location`. It's a string formatted like `X: 100, Y: 200, Z:300`. It does not show the radius.
 
-**Example**: `action right DOOR:1 conditions:holding_key loc:100;200;300;world;5`
+**Example**: `action right DOOR:1 conditions:holding_key loc:100;200;300;world range:5`
 
 ## Death: `die`
 
-Death objective completes when the player dies meeting all conditions. You can optionally cancel death with `cancel’ argument. It will heal player and optionally teleport him to respawn location. There can be two arguments: `cancel`, which is optional, and `respawn:`, which is also optional and only used if there is the `cancel` argument set. You can add them right after type of objective.
+Death objective completes when the player dies meeting all conditions. You can optionally cancel death with `cancel` argument. It will heal player and optionally teleport him to respawn location. There can be two arguments: `cancel`, which is optional, and `respawn:`, which is also optional and only used if there is the `cancel` argument set. You can add them right after type of objective.
 
 **Example**: `die cancel respawn:100;200;300;world;90;0 events:teleport`
 
 ## Crafting: `craft`
 
-To complete this objective player must craft specified item. First argument is material name followed by data value separated by a colon. Next is amount (integer).
+To complete this objective the player must craft specified item. First argument is ID of the item, as in _items.yml_. Next is amount (integer).
 
 Crafting objective has two properties, `amount` and `left`. Amount is current amount of crafted items and left is amount needed to complete the objective.
 
-**Example**: `craft WOOD:0 10 events:reward`
+**Example**: `craft saddle 5 events:reward`
 
 ## Smelting: `smelt`
 
@@ -64,7 +64,7 @@ Taming has the same properties as mob kill objective.
 
 ## Delay: `delay`
 
-This objective is just a long, persistent delay for firing events. It will run only after certain amount of time (measured in minutes) and only when player is online and meets all conditions. If a player is offline at that time it will just wait for them to log in. It is not 100% accurate though, as it can run up to a minute after the required amount of time. You should use it for example to delete tags so the player can complete quests multiple times. First argument is number of minutes. The rest is just like in other objectives.
+This objective is just a long, persistent delay for firing events. It will run only after certain amount of time (measured in minutes) and only when player is online and meets all conditions. If a player is offline at that time it will just wait for them to log in. It is not 100% accurate though, as it can run up to a minute after the required amount of time. You should use it for example to delete tags so the player can complete quests multiple times. First argument is number of minutes. You can specify an optional `interval:` argument, which specifies how many ticks should pass between checks. One second is 20 ticks. Less makes the objective more precise, at the expense of performance. The rest is just like in other objectives.
 
 Delay has two properties, `left` and `date`. The first one will show how much time needs to pass before the delay is completed (i.e. `23 days, 5 hours and 45 minutes`), the second one will show a date of completing the objective formatted using `date_format` setting in _config.yml_ (it will look like the one above every journal entry).
 
@@ -72,9 +72,9 @@ Delay has two properties, `left` and `date`. The first one will show how much ti
 
 ## Arrow Shooting: `arrow`
 
-To complete this objective the player needs to shoot the arrow into the target. There is only one argument, location of the target and precision: `100.5;200.5;300.5;world;1.1`, where the last number (1.1 in this case) is precision. Note that the position of an arrow after hit is on the wall of a _full_ block, which means that shooting not full blocks (like heads) won't give accurate results.
+To complete this objective the player needs to shoot the arrow into the target. There are two arguments, location of the target and precision number (radius around location where the arrow must land, should be small). Note that the position of an arrow after hit is on the wall of a _full_ block, which means that shooting not full blocks (like heads) won't give accurate results. Experiment with this objective a bit to make sure you've set the numbers correctly.
 
-**Example**: `arrow 100.5;200.5;300.5;world;1.1 events:reward conditions:correct_player_position`
+**Example**: `arrow 100.5;200.5;300.5;world 1.1 events:reward conditions:correct_player_position`
 
 ## Experience: `experience`
 
@@ -84,7 +84,7 @@ This objective can by completed by reaching specified level (default Minecraft e
 
 ## Step on pressure plate: `step`
 
-To complete this objective the player has to step on pressure plate at given location. The type of plate does not matter. The first and only required argument is a location formatted as `100;200;300;world`. If the pressure plate is not present at that location, the objective will not be completable.
+To complete this objective the player has to step on pressure plate at given location. The type of plate does not matter. The first and only required argument is a location. If the pressure plate is not present at that location, the objective will not be completable and will log errors in the console.
 
 Step objective contains one property, `location`. It's a string formatted like `X: 100, Y: 200, Z:300`. It shows an exact location of the pressure plate.
 
@@ -126,18 +126,44 @@ This objectie is completed when the player enchants specified item with specifie
 
 ## Put items in a chest: `chestput`
 
-This objective requires the player to put specified items in a specified chest. First argument is a location of the chest, defined as `100;200;300;world`, second argument is a list of items (from _items.yml_ file), separated with a comma. You can also add amount of items after a colon. The items will be removed upon completing the objective unless you add `items-stay` optional argument.
+This objective requires the player to put specified items in a specified chest. First argument is a location of the chest, second argument is a list of items (from _items.yml_ file), separated with a comma. You can also add amount of items after a colon. The items will be removed upon completing the objective unless you add `items-stay` optional argument.
 
 **Example**: `chestput 100;200;300;world emerald:5,sword events:tag,message`
 
 ## Potion brewing: `potion`
 
-To complete this objective the player needs to brew specified amount of specified potions. The first argument is a type of potion, as a number (you can find it by pressing F3+H and hovering your mouse cursor over the potion item - it will show something like `#0373/8225`, here `8225` means Regeneration Potion II). Second argument is amount of potions. You can optionally add `effects:` arguments if your server has custom potion brewing (if you can brew a potion with custom effects like i.e. blindness, mcMMO has such feature). This argument should be a list of effects, separated with commas, each effect should consist of [effect type](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html) and duration in seconds, separated with a colon. You can optionally add `notify` argument to make the objective display progress to players.
+To complete this objective the player needs to brew specified amount of specified potions. The first argument is a potion ID from _items.yml_. Second argument is amount of potions. You can optionally add `notify` argument to make the objective display progress to players.
 
 The brewing will be accepted if the player was the last one to click the ingredient slot in the brewing stand and there were no matching potions there already.
 
 Potion objective has `amount` and `left:` properties.
 
-**Example**: `potion 8225 3 events:add_tag`
+**Example**: `potion weird_concoction 4 event:add_tag`
 
-**Example**: `potion 8225 3 effects:blindness:20,wither:10 events:give_item`
+## Eat/drink: `consume`
+
+This objective is completed by eating specified food or drinking specified potion. The only required argument is the ID of an item from _items.yml_.
+
+**Example**: `consume tawny_owl events:faster_endurance_regen`
+
+## Variable: `variable`
+
+This objective is different. You cannot complete it, it will also ignore defined events and conditions. You can start it and that's it. While this objective is active though, everything the player types in chat (and matches special pattern) will become a variable. The pattern is `key: value`. So if you type that, it will create a variable called `key`, which will resolve to `value` string. These are not global variables, you can access them as objective properties. Let's say you defined this objective as `var` in your _objectives.yml_ file. You can access the variable in any conversation, event or condition with `%objective.var.key%` - and in case of this example, it will resolve to `value`. The player can type something else, and the variable will change its value. Variables are per-player, so my `key` variable will be different from your `key` variable, depending on what we were typing in chat. You can have as much variables here as you want. To remove this objective use `objective delete` event - there is no other way.
+
+You can also use `variable` event to change variables stored in this objective. There is one optional argument, `no-chat`. If you use it, the objective won't be modified by what players type in chat.
+
+**Example**: `variable`
+
+## Kill player: `kill`
+
+To complete this objective the player needs to kill another player. The first argument is amount of players to kill. You can also specify additional arguments: `name:` followed by the name will only accept killing players with this name, `required:` followed by a list of conditions separated with commas will only accept killing players meeting these conditions and `notify` will display notifications when a player is killed.
+
+**Example**: `kill 5 required:team_B`
+
+## Breed animals: `breed`
+
+**This works only on Spigot 1.10.2 and later!**
+
+This objective is completed by breeding animals of specified type. The first argument is animal type ([types](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html)) and second is amount (positive integer). You can add `notify` argument to display a message with remaining amount each time the animal is bred. While you can specify any entity, the objective will be completable only for breedable ones.
+
+**Example**: `breed cow 10 notify events:reward`

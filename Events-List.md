@@ -8,13 +8,13 @@ This event simply displays a message to the player. The instruction string is th
 
 ## Command: `command` _persistent_, _static_
 
-Runs specified command from the console. The instruction string is the command, without leading slash. You can only use `%player%` variable here, with no arguments. You can define additional commands by separating them with `|` character.
+Runs specified command from the console. The instruction string is the command, without leading slash. You can use variables here, but variables other than `%player%` won't resolve if the event is fired from delayed `folder` and the player is offline now. You can define additional commands by separating them with `|` character.
 
 **Example**: `command kill %player%|ban %player%`
 
 ## Teleport: `teleport`
 
-Teleports the player to a specified location, with or without head rotation. It will also end the conversation, if the player has one active. The first and only argument must be location, created with following syntax: `100;200;300;world` or `100;200;300;world;90;45` where the first 3 numbers are coordinates (double), `world` is name of the world and last two numbers are yaw and pitch respectively (float).
+Teleports the player to a specified location, with or without head rotation. It will also end the conversation, if the player has one active. The first and only argument must be location. It's a good idea to use yaw and pitch here.
 
 **Example**: `teleport 123;32;-789;world_the_nether;180;45`
 
@@ -33,7 +33,7 @@ This event adds (or removes) a tag to the player. The first argument after event
 
 ## Objective: `objective` _persistent_
 
-Manages the objectives. Syntax is `objective <action> name`, where `<action>` can be "start", "delete" or "complete". Name is the name of the objective, as defined in _objectives.yml_.
+Manages the objectives. Syntax is `objective <action> name`, where `<action>` can be _start_/_add_ (one of the two), _delete_/_remove_ or _complete_/_finish_. Name is the name of the objective, as defined in _objectives.yml_.
 
 **Example**: `objective start wood`
 
@@ -46,13 +46,13 @@ Adds or deletes an entry to/from player’s journal. Entries are defined in `jou
 
 ## Lightning: `lightning` _static_
 
-Strikes a lightning at given location. The only argument is location formatted like this: `100;200;300;world`
+Strikes a lightning at given location. The only argument is the location.
 
 **Example**: `lightning 100;64;-100;survival`
 
 ## Explosion: `explosion` _static_
 
-Creates an explosion. It can make fire and destroy blocks. You can also define power, so be careful not to blow your server away. Default TNT power is 4, while Wither on creation is 7. First argument can be 0 or 1 and states if explosion will generate fire (like Ghast’s fireball). Second is also 0 or 1 but this defines if block will be destroyed or not. Third argument is the power (float number). At the end (4th attribute) there is location, formatted as that in lightning event.
+Creates an explosion. It can make fire and destroy blocks. You can also define power, so be careful not to blow your server away. Default TNT power is 4, while Wither on creation is 7. First argument can be 0 or 1 and states if explosion will generate fire (like Ghast’s fireball). Second is also 0 or 1 but this defines if block will be destroyed or not. Third argument is the power (float number). At the end (4th attribute) there is location.
 
 **Example**: `explosion 0 1 4 100;64;-100;survival`
 
@@ -88,9 +88,13 @@ Kills the player. Nothing else.
 
 ## Spawn Mob: `spawn` _static_
 
-Spawns specified amount of mobs of given type at the location. First argument is a location defined as in explosion event. Next is [type of the mob](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html). The last, third argument is integer for amount of mobs to be spawned. You can also specify `name:` argument, followed by the name of the mob. All `_` characters will be replaced with spaces.
+Spawns specified amount of mobs of given type at the location. First argument is a location. Next is [type of the mob](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html). The last, third argument is integer for amount of mobs to be spawned. You can also specify `name:` argument, followed by the name of the mob. All `_` characters will be replaced with spaces. You can also mark the spawned mob with a keyword using `marked:` argument. It won't show anywhere, and you can check for only marked mobs in `mobkill` objective.
 
-**Example**: `spawn 107;66;242;world ZOMBIE 5 name:The_Zombie`
+You can specify armor which the mob will wear and items it will hold with `h:` (helmet), `c:` (chestplate), `l:` (leggings), `b:` (boots), `m:` (main hand) and `o:` (off hand) optional arguments. These take a single item without amount, as defined in _items.yml_. You can also add a list of drops with `drops:` argument, followed by a list of items with amounts after colons, separated by commas.
+
+**Example**: `spawn 100;200;300;world SKELETON 5 marked:targets`
+
+**Example**: `spawn 100;200;300;world ZOMBIE name:Bolec 1 h:blue_hat c:red_vest drops:emerald:10,bread:2`
 
 ## Time: `time`
 
@@ -112,7 +116,7 @@ It's something like a container for multiple events. You can use it to clarify y
 
 ## Set Block: `setblock` _persistent_, _static_
 
-Sets a block at given location to specified material. Useful for triggering redstone contraptions. There are two required arguments. First is required, and should be  material's name ([List of materials](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)). Second is a location written like `100;200;300;world` and is also required. Last, optional is `data:` with an integer, which defines block's data value. Default is 0.
+Sets a block at given location to specified material. Useful for triggering redstone contraptions. There are two required arguments. First is required, and should be  material's name ([List of materials](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)). Second is a location and is also required. Last, optional is `data:` with an integer, which defines block's data value. Default is 0.
 
 **Example**: `setblock REDSTONE_BLOCK 100;200;300;world`
 
@@ -130,13 +134,13 @@ Runs the specified list of events (third argument) for every player in a party. 
 
 ## Clear mobs: `clear`
 
-This event removes all specified mobs from the specified area. The first required argument is a list of mobs (taken from [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html)) separated by commas. Next is location defined as `100;200;300;world;10` where last number is range aroung the location. You can also optionally specify `name:` argument, followed by name which removed mobs must have.
+This event removes all specified mobs from the specified area. The first required argument is a list of mobs (taken from [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html)) separated by commas. Next is location. After that there is the radius around the location (a positive number or a variable). You can also optionally specify `name:` argument, followed by name which removed mobs must have. You can use `marked:` argument to remove only mobs marked in `spawn` event.
 
-**Example**: `clear ZOMBIE,CREEPER 100;200;300;world;10 name:Monster`
+**Example**: `clear ZOMBIE,CREEPER 100;200;300;world 10 name:Monster`
 
 ## Run events: `run`
 
-This event allow for specifying multiple instruction strings in one, longer string. Each instruction must be started with `^` character and no other dividers should be used. It's not the same as `folder` condition, because you can specify an instruction string, not an event name. It is also fired on the same tick, not on the next one like in `folder`.
+This event allow for specifying multiple instruction strings in one, longer string. Each instruction must be started with `^` character and no other dividers should be used. It's not the same as `folder` condition, because you can specify an instruction string, not an event name. It is also fired on the same tick, not on the next one like in `folder`. Don't use conditions here, it behaves strangely. I'll fix this in 1.9 version.
 
 **Example**: `run ^tag add beton ^give emerald:5 ^entry add beton ^kill`
 
@@ -154,7 +158,7 @@ This event is similar to `command` event, the only difference is that it will fi
 
 ## Chest Give: `chestgive` _persistent_, _static_
 
-This works the same as `give` event, but it puts the items in a chest at specified location. The first argument is a location defined as `100;200;300;world` (only integers!), the second argument is a list of items, like in `give` event. If the chest is full, the items will be dropped on the ground. The chest can be any other block with inventory, i.e. a hopper or a dispenser. BetonQuest will log an error to the console when this event is fired but there is no chest at specified location.
+This works the same as `give` event, but it puts the items in a chest at specified location. The first argument is a location, the second argument is a list of items, like in `give` event. If the chest is full, the items will be dropped on the ground. The chest can be any other block with inventory, i.e. a hopper or a dispenser. BetonQuest will log an error to the console when this event is fired but there is no chest at specified location.
 
 **Example**: `chestgive 100;200;300;world emerald:5,sword`
 
@@ -166,7 +170,7 @@ This event works the same as `take` event, but it takes items from a chest at sp
 
 ## Chest Clear: `chestclear` _persistent_, _static_
 
-This event removes all items from a chest at specified location. The only argument is a location defined as `100;200;300;world` (only integers!).
+This event removes all items from a chest at specified location. The only argument is a location.
 
 **Example**: `chestclear 100;200;300;world`
 
@@ -197,3 +201,27 @@ This event works in the same way as a quest canceler in the backpack. Running it
 This event works in the same way as `point` event, the only difference is that is uses scoreboards instead of points. You can add, subtract, multiply and divide scores in objectives on the scoreboard. The first argument is the name of the objective, second one is a number. It can be positive for additon, negative for subtraction or prefixed with an asterisk for multiplication. Multiplying by fractions is the same as dividing.
 
 **Example**: `score kills 1`
+
+## Lever: `lever` _persistent_, _static_
+
+This event can switch a lever. The first argument is a location and the second one is state: `on`, `off` or `toggle`.
+
+**Example**: `lever 100;200;300;world toggle`
+
+## Door: `door` _persistent_, _static_
+
+This event can open and close doors, trapdoors and fence gates. The syntax is exactly the same as in `lever` event above.
+
+**Example**: `door 100;200;300;world off`
+
+## If else: `if`
+
+This event will check a condition, and based on the outcome it will run the first or second event. The instruction string is `if condition event1 else event2`, where `condition` is a condition ID and `event1` and `event2` are event IDs. `else` keyword is mandatory between events for no practical reason.
+
+**Example**: `if sun rain else sun`
+
+## Variable: `variable`
+
+This events has only one purpose - to change variables stored in `variable` objective. The first argument is the ID of a `variable` objective (if you use any other type you will get an error). Second one is the key of the variable and the third is the value. Both can use `%...%` variables. Refer to `variable` objective documentation for information about storing variables.
+
+**Example**: `variable some_var_obj name %player%`

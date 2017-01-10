@@ -35,3 +35,9 @@ With this variable you can display amount of specific items in player's inventor
 This variable displays the version of the plugin. You can optionally add the name of the plugin as an argument to display version of another plugin.
 
 **Example**: `%version.Citizens%`
+
+## Location: `location`
+
+This variable resolves to player's current location, formatted as an absolute location format (more about it in the _Reference_ chapter). The location will contain yaw and pitch. You can use it instead of coordinates as location arguments in events, conditions and objectives.
+
+**Example**: `%location%`

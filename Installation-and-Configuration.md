@@ -2,28 +2,64 @@
 
 ## Installation
 
-First of all you should install Citizens plugin. You can find it on it’s [dev.bukkit.org](http://dev.bukkit.org/bukkit-plugins/citizens/) page. It's not required, you can use NPCs made from clay blocks, but that would be less immersive. Download the BetonQuest plugin, place `.jar` file in your _plugins_ folder and start the server. BetonQuest generated configuration files. If you want to use MySQL for data storage then open _config.yml_ and fill your database informations. If not, just leave these fields blank, the plugin will use SQLite instead. If you don't want to use autoupdater disable it in configuration before restarting the server or reloading the plugin. When you're finished you can reload the plugin (**/q reload**). Now tweak the configuration to your liking and move on to _Quick start tutorial_ chapter. You don't have to read about commands and permissions just yet, you should undestand how the plugin works first.
+First of all you should install Citizens plugin. You can find it on it's [dev.bukkit.org](http://dev.bukkit.org/bukkit-plugins/citizens/) page. It's not required, you can use NPCs made from clay blocks, but that would be less immersive. Download the BetonQuest plugin, place `.jar` file in your _plugins_ folder and start the server. BetonQuest generated configuration files. If you want to use MySQL for data storage then open _config.yml_ and fill your database informations. If not, just leave these fields blank, the plugin will use SQLite instead. If you don't want to use autoupdater disable it in configuration before restarting the server or reloading the plugin. When you're finished you can reload the plugin (**/q reload**). Now tweak the configuration to your liking and move on to _Quick start tutorial_ chapter. You don't have to read about commands and permissions just yet, you should undestand how the plugin works first.
 
 ## Configuration
 
-**Do not touch "version" option! _It may corupt your files!_**
 
-There are several options in config.yml file. I will describe only those that you might want to set before using the plugin. The rest is described in appropriate sections of this documentation (i.e. `package` option is explained in _Other important stuff_ chapter, in _Packages_ topic). 
+The configuration of BetonQuest is done mainly in _config.yml_ file. All options are described here. If you don't know about some aspect of BetonQuest you can skip the explanation here. It will be repeated later, in the description of a specific feature (i.e. `package` option is also explained in _Reference_ chapter, in _Packages_ topic).
 
-* First is connection data for MySQL database. Fill it to use MySQL, leave it blank to use SQLite.
-* `update` section controls the updater. `enable` option is set to true by default and it controls if the plugin should do anything update-related. `download_bugfixes` controls if BetonQuest should automatically update bugfix versions (like _1.7.3 -> 1.7.4_ or _1.8.1 -> 1.8.3_). These versions **do not** change how the plugin works, they only fix bugs, so it's good to set it to `true`. `notify_new_release` option is responsible for displaying a notification at startup about new releases (like _1.7.6 -> 1.8_). These can change how the plugin works by introducing new features and changing existing ones, so they won't be downloaded automatically. You can use `/q update` when you're ready. If you're using a development version, there will be a third setting here, `notify_dev_build`. This is the same as `notify_new_release` but it checks the development builds instead. There are no specific version checking here, so if the found dev number is higher, it will appear. You download development builds on your own responsibility.
-* Language is just translation of the plugin. Currently there are 7 available languages, English (en), German (de), French (fr), Spanish (es), Chinese (cn), Dutch (nl) and Polish (pl).
-* Sounds define what sounds will be played on these occasions: `start` and `end` refer to starting/ending conversations. `journal` is just updating journal. `update` is played when there's a changelog file, to draw your attention. `full` can be played when the player uses /j command but his inventory is full. List of all possible sounds can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).
+**Do not touch "version" option! _It may corrupt your files!_**
+
+* First is connection data for MySQL database. Fill it to use MySQL, leave it blank (or incorrect) to use SQLite.
+* Language is just translation of the plugin. Currently there are 7 available languages, English (en), Polish (pl), German (de), French (fr), Spanish (es), Chinese (cn) and Dutch (nl).
+* `update` section controls the updater. It has the following settings:
+    - `enable` option is set to true by default and it controls if the plugin should do anything update-related.
+    - `download_bugfixes` controls if BetonQuest should automatically update bugfix versions (like _1.7.3 -> 1.7.4_ or _1.8.1 -> 1.8.3_).
+        These versions **do not** change how the plugin works, they only fix bugs, so it's good to set it to `true`.
+    - `notify_new_release` option is responsible for displaying a notification at startup about new releases (like _1.7.6 -> 1.8_).
+        These can change how the plugin works by introducing new features and changing existing ones, so they won't be downloaded automatically. You can use `/q update` when you're ready.
+    - If you're using a development version, there will be a third setting here, `notify_dev_build`.
+        This is the same as `notify_new_release` but it checks the development builds instead. There are no specific version checking here, so if the found dev number is higher, it will appear. You download development builds on your own responsibility.
+* `default_journal_slot` is a number of slot where the journal will appear after using `/journal` command.
+* `max_npc_distance` is a distance you need to walk away from the NPC for the conversation to end (in case of using chat-based conversation interface).
+* `default_conversation_IO` is a conversation interface. `simple` is a conversation in chat, `tellraw` is an extension to provide clickable options and `chest` is a conversation in inventory window. Other plugins can add additional IO types.
+* `display_chat_after_conversation` this will prevent all chat messages from displaying during a conversation and it will show them once it's finished.
 * `combat_delay` is a delay (in seconds) the player must wait before he can start the conversation after combat.
-* `notify_pullback` will display a message every time the player is pulled back by the `stop` option in conversations.
+* `notify_pullback` will display a message every time the player is pulled back by the `stop` option in conversations (in case of chat-based conversations). It notifies players that they are in a conversation and the pullback is not some kind of a bug.
 * `default_package` is a name of the package that should be used when you don't specify package in /q command. It's for your convenience.
-* `cmd_blacklist` is a list of commands that can't be used while in conversation. Remember that you can type here only single words!
+* `remove_items_after_respawn` option should be turned on if you don't use "keepInventory" gamerule. It prevents other plugins from duplicating quest items after death.
+    When the player dies, his quest items are removed from drops and stored in the backpack, but some plugins may try to restore all items to the player (for example WorldGuard custom flag keep-inventory). That's why BetonQuest removes the quest items that are in player's inventory after he respawns again, to be sure they were not readded. The "keepInventory" gamerule however works differently - the items are never dropped, so they cannot be added to backpack. Removing them from the inventory would destroy them forever. Sadly, Bukkit does not allow for gamerule checking, so it's up to you to decide. Once again: if you have "keepInventory" gamerule true, this setting has to be false, and vice versa.
+* `quest_items_unbreakable` controlls whenever quest items can be broken by usage. It was used in the past, when `unbreakable` tag couldn't be added to items. You can now turn it off and make your quest items unbreakable by vanilla means.
+* Sounds define what sounds will be played on these occasions:
+    - `start` and `end` refer to starting/ending conversations
+    - `journal` is just updating journal
+    - `update` is played when there's a changelog file, to draw your attention
+    - `full` can be played when the player uses /j command but his inventory is full.
+    List of all possible sounds can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).
+* `cmd_blacklist` is a list of commands that can't be used while in conversation. Remember that you can type here only single words (command names)!
 * `hook` controls compatibility with other plugins. Here you can turn off each hook.
-* `remove_items_after_respawn` option should be turned on if you don't use "keepInventory" gamerule. It prevents other plugins from duplicating quest items after death. When the player dies, his quest items are removed from drops and stored in the backpack, but some plugins may try to restore all items to the player (for example WorldGuard custom flag keep-inventory). That's why it's so important to remove the quest items that are in player's inventory after he respawns (they are also in backpack). The "keepInventory" gamerule however works differently - the items are never dropped, so they cannot be added to backpack. Removing them from the inventory would destroy them forever. Sadly, Bukkit does not allow for gamerule checking, so it's up to you to decide. Once again: if you have "keepInventory" gamerule set to true, this setting has to be false, and vice versa.
-* `date_format` is the Java date format used in journal dates. It needs to have a space between the day and hour.
+* `journal` controls various settings of the journal:
+    - `chars_per_page` is a number of characters before a page break. If you set it too high, the text on a journal page can overflow, becoming invisible.
+    - `one_entry_per_page` will make each entry take a single page. Note that it won't expand to other pages even if it overflows, so keep your entries short.
+    - `reversed_order` controls the chronological order of entries in the journal. By default the entries are ordered from newest to oldest. You can reverse it, but it will force players to click through a lot of pages to get to the latest entry.
+    - `hide_date` hides the date of each entry. Set it to true if you don't want this functionality.
+    - `full_main_page` makes the main page take always a full page. If you display a lot of information you should probably make this true. If you use main page only for small notifications, set it to false, so the entries can follow immediately.
+* `journal_colors` controls the colors used in the journal. It takes color codes without the `&` character.
+    - `date.day` is a day number
+    - `date.hour` is a hour number
+    - `line` is a delimiter between entries
+    - `text` is the text of the entry
+* `conversation_colors` controls the colors of the conversation. It takes [color names](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html). If you want to add a font style (bold, italic etc.) you can add it after a comma.
+    - `npc` is the name of the NPC
+    - `player` is the name of the player
+    - `text` is the NPC's text
+    - `answer` is the text of player's answer (after choosing it)
+    - `number` is the option number
+    - `option` is the text of an option
+* `date_format` is the Java [date format](https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) used in journal dates. It needs to have a space between the day and hour.
+* `effectlib_npc_effect` is just a configuration of the NPC effect for EffectLib plugin. It affects the particles around BetonQuest/Citizens NPC only if you have it installed.
 * `debug` is responsible for logging plugin's activity to _debug.log_ file in _logs_ directory. You shouldn't turn this on as it can slow your server down. However if you experience any errors turn this on, let the plugin gather the data and send logs to the developer. Note that first run of the plugin will be logged anyway, just as a precaution.
-
-There is also `advanced-messages.yml` file. It contains translations with special characters. Not all servers are capable of displaying them, some will even crash the plugin, but your server can use them, just replace the content of original `messages.yml` with this file. Note that Chinese translation is only available in `advanced-messages.yml` file.
 
 ## Updating
 
@@ -31,7 +67,7 @@ The  updating process is safe and easy. After updating to a new version (manuall
 
 When you enter the server BetonQuest will alert you about changes and ask you to read changelog.txt file located in plugin's main directory. This way you will be always up to date with every changes made by new versions.
 
-All next versions of BetonQuest should have full compatibility with your current version of the plugin and server. This means that after updating the plugin should work _exactly_ the same way as it did before (except for bugs). The changes will be visible only in configuration format or new features (for example in 1.6 inverting conditions will be done with prefixing their name with `!` character instead of adding `--inverted` tag; updater will automatically convert all `--inverted` tags to `!`s in your configuration files and the plugin will work as expected; your only concern is not to use `--inverted` tag in conditions anymore, but you will be informed about it by changelog.txt file).
+All next versions of BetonQuest should have full compatibility with your current version of the plugin and server. This means that after updating the plugin should work _exactly_ the same way as it did before (except for bugs). The changes will be visible only in configuration format or new features. (For example in 1.5 inverting conditions was done by adding `--inverted` argument to the instruction. It was changed to the current format (with exclamation marks before the condition name) in 1.6 version. The plugin had updated the configuration files automaticly when switching to the new version, the only problem the user had was getting used to the new (better) way of negating conditions).
 
 If there were any unexpected errors during an update process just download previous version, restore your configs from backup and disable autoupdating feature. Don't forget to post your error so I can fix it!
 

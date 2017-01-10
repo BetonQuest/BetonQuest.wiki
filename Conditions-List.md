@@ -26,9 +26,9 @@ Conjunction of specified conditions. This means that every condition has to be m
 
 ## Location: `location`
 
-It returns true only when the player is closer to specified location than the specified distance. Just one mandatory attribute - location defined exactly as `x;y;z;world;distance`.
+It returns true only when the player is closer to specified location than the specified distance. Just two mandatory attributes - location and radius around it (can be a variable).
 
-**Example**: `location 100;200;300;survival_nether;5`
+**Example**: `location 100;200;300;survival_nether 5`
 
 ## Health: `health`
 
@@ -50,7 +50,7 @@ The player must have a specified permission for this condition to be met. The in
 
 ## Point: `point`
 
-Requires the player to have equal amount of points or more from a specified category than specified amount. There are two required arguments, first is the category (string), second is the amount (integer).
+Requires the player to have amount of points equal to the specified category or more. There are two required arguments, first is the category (string), second is the amount (integer). You can also add optional argument `equal` to accept only players with exactly equal amount of points.
 
 **Example**: `point beton 20`
 
@@ -116,7 +116,7 @@ This condition will return true if the player has specified entry in his journal
 
 ## Test for block: `testforblock` _persistent_, _static_
 
-This condition is met if the block at specified location matches the given material. First argument is a location, for example `100;200;300;world`, and the second one is material of the block to check against, from [this list](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).
+This condition is met if the block at specified location matches the given material. First argument is a location, and the second one is material of the block to check against, from [this list](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).
 
 **Example**: `testforblock 100;200;300;world STONE`
 
@@ -134,9 +134,9 @@ To see details about parties read "Party" chapter in **Reference** section. This
 
 ## Monsters in area: `monsters` _persistent_, _static_
 
-This condition will return true only if there is a specified amount (or more) of specified mobs in the specified area. There are two required arguments - monsters and location. Monsters are defined as a list separated by commas. Each mob type (taken from [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html)) can have additional `:amount` suffix, for example `ZOMBIE:5,SKELETON:2` means 5 or more zombies and 2 or more skeletons. The location is specified as `100;200;300;world;10`, where last number is a range aroung the location in which the mobs will be looked for. You can also specify additional `name:` argument, with the name of the required mob. Replace all spaces with `_` here.
+This condition will return true only if there is a specified amount (or more) of specified mobs in the specified area. There are three required arguments - monsters, location and range. Monsters are defined as a list separated by commas. Each mob type (taken from [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html)) can have additional `:amount` suffix, for example `ZOMBIE:5,SKELETON:2` means 5 or more zombies and 2 or more skeletons. Location is standard. Range is a number representing a radius in which the mobs will be looked for. You can also specify additional `name:` argument, with the name of the required mob. Replace all spaces with `_` here. You can use `marked:` argument to check only for monsters marked in `spawn` event.
 
-**Example**: `monsters ZOMBIE:2 100;200;300;world;10 name:Deamon`
+**Example**: `monsters ZOMBIE:2 100;200;300;world 10 name:Deamon`
 
 ## Objective: `objective`
 
@@ -152,7 +152,7 @@ This condition allow for specifying multiple instruction strings in one, longer 
 
 ## Chest Item: `chestitem` _persistent_, _static_
 
-This condition works in the same way as `item` condition, but it checks the specified chest instead of a player. The first argument is a location of the chest defined as `100;200;300;world` (only integers!) and the second one is the list of items defined in the same way as in `item` condition. If there is no chest at specified location the condition won't be met.
+This condition works in the same way as `item` condition, but it checks the specified chest instead of a player. The first argument is a location of the chest and the second one is the list of items defined in the same way as in `item` condition. If there is no chest at specified location the condition won't be met.
 
 **Example**: `chestitem 100;200;300;world emerald:5,sword`
 
@@ -161,3 +161,27 @@ This condition works in the same way as `item` condition, but it checks the spec
 With this condition you can check if the score in a specified objective on a scoreboard is greater or equal to specified amount. The first argument is the name of the objective, second one is amount (an integer).
 
 **Example**: `score kills 20`
+
+## World: `world`
+
+This conditions checks if the player is in a specified world. The first argument is the name of a world.
+
+**Example**: `world world`
+
+## Game mode: `gamemode`
+
+This condition checks if the player is in a specified game mode. The first argument is the game mode, i.e. survival, creative, adventure.
+
+**Example**: `gamemode survival`
+
+## Achievement: `achievement`
+
+This condition checks if the player has specified achievement (default Minecraft achievements). The first argument is name of the [achievement](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Achievement.html).
+
+**Example**: `achievement BUILD_FURNACE`
+
+## Variable: `variable`
+
+This condition checks if a variable value matches given [pattern](https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). The first argument is a variable (with `%` characters). Second one is the pattern (for example, if you want to check if it's "word", the patter would simply be `word`, but if you want to check if it's a number (positive or negative) you would use `-?\d+` pattern - `-?` means a dash or no dash, `\d` means any digit and `+` allows that digit to be repeated one or more times).
+
+**Example**: `variable %objective.var.price% -?\d+`
