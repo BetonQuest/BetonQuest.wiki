@@ -111,32 +111,36 @@ Objectives are loaded at start-up, but they do not consume resources without pla
 
 ## Packages
 
-All the content you create will be organized into packages. Each package contains the _main.yml_ file with package-specific settings, _conversations_ directory and all other files like _events.yml_ and _conditions.yml_. The default package is called simply "default". It is always present, and if you delete it, it will be regenerated with a sample quest.
+All the content you create is organized into packages. Each package must contain the _main.yml_ file with package-specific settings. Additionally it can have _conversations_ directory with conversation files, _events.yml_, _conditions.yml_, _objectives.yml_, _items.yml_ and _journal.yml_. The default package is called simply "default". It is always present, and if you delete it, it will be regenerated with a sample quest.
 
 If you want, you can simply ignore the existence of packages and write all your quests in the default one. You will however come to a point, when your files contain hundreds of lines and it gets a little bit confusing. That's why it's better to split your quests into multiple packages, for example "main" for the quests in the main city, "dungeon" for some interesting dungeon story etc.
 
-Don't worry, you can reference things from other packages just by prefixing their names with packages. If you're writing a conversation in package `village` and you want to fire an event `reward` from package `beton`, you simply name the event as `beton.reward`. The plugin will search for `reward` in `beton` package instead of the one in which the conversation is defined. The same goes for "folder" event and "and"/"or" conditions.
+Each package can be disabled/enabled in the _main.yml_ file, by setting `enabled` to `true` or `false`.
 
-There are however things you cannot reference from another packages - journal entries and quest items. For this you need to define an event/condition inside that package and reference this event.
+It would be limiting if you couldn't interact between packages. That's why you can always access stuff from other packages by prefixing its name with package name. If you're writing a conversation in package `village` and you want to fire an event `reward` from package `beton`, you simply name the event as `beton.reward`. The plugin will search for `reward` in `beton` package instead of the one in which the conversation is defined. All events, conditions, objectives, items and conversations behave this way. Note that you can't cross-reference journal entries!
 
-All packages must be defined in the _config.yml_ file, under the `packages` section. If your package is inside another directory, you should add the directory name separated with a dash. This directory tree:
+Packages can be nested together in folders. A folder can either contain packages or be a package, never both. The name of such nested package is prefixed by names of all folders, separated with a dash. This directory tree (_main.yml_ represents a package):
 
+```
     BetonQuest/
-      default
-      quests/
-        village1/
-          quest1
-          quest2
-        village2/
-          quest1
+    ├─default/
+    └─quests/
+      ├─village1/
+      │ ├─quest1/
+	  │ │ └─main.yml
+      │ └─quest2/
+	  │   └─main.yml
+      └─village2/
+        └─quest1/
+		  └─main.yml
+```
 
-should be defined in _config.yml_ as:
+contains these packages:
 
-    packages:
-    - default
-    - quests-village1-quest1
-    - quests-village1-quest2
-    - quests-village2-quest1
+- _default_
+- _quests-village1-quest1_
+- _quests-village1-quest2_
+- _quests-village2-quest1_
 
 ## Unified location formating
 

@@ -7,7 +7,7 @@ First of all you should install Citizens plugin. You can find it on it's [dev.bu
 ## Configuration
 
 
-The configuration of BetonQuest is done mainly in _config.yml_ file. All options are described here. If you don't know about some aspect of BetonQuest you can skip the explanation here. It will be repeated later, in the description of a specific feature (i.e. `package` option is also explained in _Reference_ chapter, in _Packages_ topic).
+The configuration of BetonQuest is done mainly in _config.yml_ file. All options are described here. If you don't know about some aspect of BetonQuest you can skip the explanation here. It will be repeated later, in the description of a specific feature.
 
 **Do not touch "version" option! _It may corrupt your files!_**
 
