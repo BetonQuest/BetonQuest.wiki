@@ -141,9 +141,9 @@ If you don't want to use particle effects on your NPCs just add `disabled: 'true
 
 ### Particle event: `particle`
 
-This event will load an effect defined in `effects` section in _main.yml_ file and display it on player's location. The only argument is the name of the effect. You can optionally add `loc:` argument followed by a location written like `100;200;300;world;180;-90` to put it on that location.
+This event will load an effect defined in `effects` section in _custom.yml_ file and display it on player's location. The only argument is the name of the effect. You can optionally add `loc:` argument followed by a location written like `100;200;300;world;180;-90` to put it on that location.
 
-**Example in _main.yml_**:
+**Example in _custom.yml_**:
 
     effects:
       beton:
@@ -281,7 +281,7 @@ You can also use placeholders from other plugins in BetonQuest. Simply insert a 
 
 Installing this plugin will enable you to create hidden holograms, which will be shown to players only if they meet specified conditions. Note that you need to have [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) installed in order to hide holograms from certain players.
 
-In order to create a hologram, you have to add `holograms` section in your _main.yml_ file. Add a node named as your hologram to this section and define `lines`, `conditions` and `location` subnodes. The fist one should be a list of texts - these will be the lines of a hologram. Color codes are supported. Second is a list of conditions separated by commas. Third is a location in a standard format, like in `teleport` event. An example of such hologram definition:
+In order to create a hologram, you have to add `holograms` section in your _custom.yml_ file. Add a node named as your hologram to this section and define `lines`, `conditions` and `location` subnodes. The fist one should be a list of texts - these will be the lines of a hologram. Color codes are supported. Second is a list of conditions separated by commas. Third is a location in a standard format, like in `teleport` event. An example of such hologram definition:
 
     holograms:
       beton:
