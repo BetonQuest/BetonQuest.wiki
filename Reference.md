@@ -212,9 +212,21 @@ You can control behavior of the journal in _config.yml_ file, in `journal` secti
 
 You can control colors in the journal in `journal_colors` section in _config.yml_: `date` is a color of date of every entry, `line` is a color of lines separating entries and `text` is just a color of a text. You need to use standard color codes without `&` (eg. `'4'` for dark red).
 
-You can also add a main page to the journal. It's a list of strings, which will show only if specified conditions are met. You can specify them in the _main.yml_ file, in the `journal_main_page` section. Each string can have text in different languages, list of conditions separated by commas (these must be met for the string to show in the journal) and `priority`, which controls the order of strings. You can use conversation variables in the texts, but they will only be updated when the player gets his journal with the **/journal** command. Color codes are supported.
+You can also add a main page to the journal. It's a list of texts, which will show only if specified conditions are met. You can define them in the _main.yml_ file, in the `journal_main_page` section:
 
-If you want your main page take a separate page (so entries will be displayed on next free page), set `full_main_page` to "true".
+```
+journal_main_page:
+  title:
+    priority: 1
+    text:
+      en: '&eThe Journal'
+      pl: '&eDziennik'
+    conditions: 'quest_started,!quest_completed'
+```
+
+Each string can have text in different languages, list of conditions separated by commas (these must be met for the text to show in the journal) and `priority`, which controls the order of texts. You can use conversation variables in the texts, but they will only be updated when the player gets his journal with the **/journal** command. Color codes are supported.
+
+If you want your main page take a separate page (so entries will be displayed on next free page), set `full_main_page` in _config.yml_ to "true".
 
 ## Tags
 
