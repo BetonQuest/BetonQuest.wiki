@@ -436,3 +436,7 @@ Resolves to player's attribute. The first argument is name of the attribute (lik
 Resolves to player's karma. The only argument here is either `amount` or `left:` followed by a number. First of these will simply display karma amount and second will display the difference between karma amount and the number.
 
 **Example**: `%lqkarma.amount%`
+
+## [BetonLangAPI](https://github.com/Co0sh/BetonLangAPI)
+
+When BetonLangAPI is installed on the server BetonQuest will integrate its translation system with that plugin. Changing the language with _/lang_ command or `language` event will change the language globally, not only in one of those plugins. The _/questlang_ command will not modify BetonLangAPI language though!

@@ -222,6 +222,18 @@ This event will check a condition, and based on the outcome it will run the firs
 
 ## Variable: `variable`
 
-This events has only one purpose - to change variables stored in `variable` objective. The first argument is the ID of a `variable` objective (if you use any other type you will get an error). Second one is the key of the variable and the third is the value. Both can use `%...%` variables. Refer to `variable` objective documentation for information about storing variables.
+This event has only one purpose - to change variables stored in `variable` objective. The first argument is the ID of a `variable` objective (if you use any other type you will get an error). Second one is the key of the variable and the third is the value. Both can use `%...%` variables. Refer to `variable` objective documentation for information about storing variables.
 
 **Example**: `variable some_var_obj name %player%`
+
+## Title: `title`
+
+This event displays a title or a subtitle. The first argument is the type (`title` or `subtitle`), second argument are title's duration times (in ticks) separated by semicolons - fade in, stay and fade out: `20;100;20`. If you set it to three zeros (`0;0;0`) the plugin will use default Minecraft values. After these two required arguments there is a title message, formatted like in the `message` event, which supports multiple languages, color codes and variables. Keep in mind that the subtitle will only appear if the title is visible - that's how Minecraft works.
+
+**Example**: `title subtitle 0;0;0 {en} Lobby joined! {pl} Dołączono do lobby!`
+
+## Language: `language`
+
+This event changes player's language to the specified one. There is only one argument, the language name.
+
+**Example**: `language es`
