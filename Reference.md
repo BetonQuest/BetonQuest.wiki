@@ -79,7 +79,7 @@ By default BetonQuest uses the most native and safe way of displaying a conversa
 
 You can control the colors of conversation elements in the _config.yml_ file, in `conversation_colors` section. Here you must use names of the colors.
 
-If you're using the `chest` display method you can change the option's item to something else than Ender Pearl by adding a prefix to that option's text. The prefix is a name of the material (like in _items.yml_) inside curly brackets. Example of such option text: `{diamond_sword}I want to start a quest!`
+If you're using the `chest` display method you can change the option's item to something else than Ender Pearl by adding a prefix to that option's text. The prefix is a name of the material (like in _items.yml_) inside curly brackets, with optional damage value after a colon. Example of such option text: `{diamond_sword}I want to start a quest!` or `{wool:10}Purple!`
 
 ***
 
@@ -111,44 +111,62 @@ Objectives are loaded at start-up, but they do not consume resources without pla
 
 ## Packages
 
-All the content you create will be organized into packages. Each package contains the _main.yml_ file with package-specific settings, _conversations_ directory and all other files like _events.yml_ and _conditions.yml_. The default package is called simply "default". It is always present, and if you delete it, it will be regenerated with a sample quest.
+All the content you create is organized into packages. Each package must contain the _main.yml_ file with package-specific settings. Additionally it can have _conversations_ directory with conversation files, _events.yml_, _conditions.yml_, _objectives.yml_, _items.yml_ and _journal.yml_. The default package is called simply "default". It is always present, and if you delete it, it will be regenerated with a sample quest.
 
 If you want, you can simply ignore the existence of packages and write all your quests in the default one. You will however come to a point, when your files contain hundreds of lines and it gets a little bit confusing. That's why it's better to split your quests into multiple packages, for example "main" for the quests in the main city, "dungeon" for some interesting dungeon story etc.
 
-Don't worry, you can reference things from other packages just by prefixing their names with packages. If you're writing a conversation in package `village` and you want to fire an event `reward` from package `beton`, you simply name the event as `beton.reward`. The plugin will search for `reward` in `beton` package instead of the one in which the conversation is defined. The same goes for "folder" event and "and"/"or" conditions.
+Each package can be disabled/enabled in the _main.yml_ file, by setting `enabled` to `true` or `false`.
 
-There are however things you cannot reference from another packages - journal entries and quest items. For this you need to define an event/condition inside that package and reference this event.
+It would be limiting if you couldn't interact between packages. That's why you can always access stuff from other packages by prefixing its name with package name. If you're writing a conversation in package `village` and you want to fire an event `reward` from package `beton`, you simply name the event as `beton.reward`. The plugin will search for `reward` in `beton` package instead of the one in which the conversation is defined. All events, conditions, objectives, items and conversations behave this way. Note that you can't cross-reference journal entries!
 
-All packages must be defined in the _config.yml_ file, under the `packages` section. If your package is inside another directory, you should add the directory name separated with a dash. This directory tree:
+Packages can be nested together in folders. A folder can either contain packages or be a package, never both. The name of such nested package is prefixed by names of all folders, separated with a dash. This directory tree (_main.yml_ represents a package):
 
+```
     BetonQuest/
-      default
-      quests/
-        village1/
-          quest1
-          quest2
-        village2/
-          quest1
+    ├─default/
+    └─quests/
+      ├─village1/
+      │ ├─quest1/
+	  │ │ └─main.yml
+      │ └─quest2/
+	  │   └─main.yml
+      └─village2/
+        └─quest1/
+		  └─main.yml
+```
 
-should be defined in _config.yml_ as:
+contains these packages:
 
-    packages:
-    - default
-    - quests-village1-quest1
-    - quests-village1-quest2
-    - quests-village2-quest1
+- _default_
+- _quests-village1-quest1_
+- _quests-village1-quest2_
+- _quests-village2-quest1_
+
+### Relative paths
+
+You don't have to always specify a full package name. In the example above, if you wanted to reference package `quests-village1-quest2` from `quests-village1-quest1`, you could write it as `_-quest2` - this means "from the current package (`quest1`) go up one time and find there package `quest2`". Name `_` has special meaning here. Analogously, if you wanted to reference `quests-village2-quest1` from that package, you would use `_-_-village2-quest1`. Using `_` twice will get you to `quests` package, and from there you're going into `village2` and then `quest1`.
+
+Relative paths can be useful if you want to move your packages between directories. Instead of rewriting every package name to match current directory tree, you can use relative paths and it will just work. It can also be useful if you want to create a downloadable quest package which can be placed anywhere and not just on the root directory (_BetonQuest/_) or when working with BetonQuest-Editor + BetonQuestUploader combo - quest writers don't have to prefix every package call with their name (this feature will work soon, needs an update in the editor).
+
+## Unified location formating
+
+Whenever you want to define some location in your events, conditions, objectives or any other things, you will define it with this specific format. The location can consist of 2 things: base and vector. Only the base is always required.
+
+The base is a core location. Currently there are two types: absolute coordinates and variables. Absolute coordinates are defined like `100;200;300;world`, where `100` is X coordinate, `200` is Y, `300` is Z and `world` is the name of the world. These can have decimal values. If you want you can also add two more numbers at the end, yaw and pitch (these are controlling the rotation, for example in teleportation event, both are needed if you decide to add them; example: `0.5;64;0.5;world;90;-270`).
+
+To use a variable as the location's base it must resolve to a valid absolute coordinates. An example of such variable is `%location%`, which shows player's exact location. Simply place it instead of coordinates. There is one rule though: you can't use variable base types in events running without players (for example static events or the ones run from folder event after their player left the server). BetonQuest won't be able to resolve the location variable without the player!
+
+The vector is a modification of the location. It will be useful if you use global variables instead of base (described in the next subsection) or the base itself is variable, like `player`. Vectors look like `->(10;2.5;-13)` and are added to the end of the base. This will modify the location, X by 10, Y by 2.5 and Z by -13. For example, location written as `100;200;300;world_nether->(10;2.5;-13)` will generate a location with X=110, Y=202.5 and Z=287 on `world_nether` world.
 
 ## Global variables
 
-You can insert a global variable in any instruction string. It looks like this: `$beton$` (and this one would be called "beton"). When the plugin loads that instruction string it will replace those variables with values assigned to them in _main.yml_ file. This will be useful for example when downloading a package from the internet containing a WorldEdit schematic of the quest building. Instead of going through the whole code to set those locations, names or texts you will only have to specify a few variables (that is, of course, only if the author of the package used those variables properly in the code).
+You can insert a global variable in any instruction string. It looks like this: `$beton$` (and this one would be called "beton"). When the plugin loads that instruction string it will replace those variables with values assigned to them in _main.yml_ file **before** the instruction string is parsed. This is useful for example when installing a package containing a WorldEdit schematic of the quest building. Instead of going through the whole code to set those locations, names or texts you will only have to specify a few variables (that is, of course, if the author of the package used those variables properly in his code).
 
-Note that these variables are something entirely different than conversation variables. Global ones use `$` characters and conversation ones use `%` characters. You also can't use instructions in global variables.
-
-There is a special type of variable - location modifiers. They follow a specific syntax, which looks like this: `$beton$->(12;0;-20)`. It means "take variable named _beton_ (which is a valid location, like that above) and add a vector (10;0;-10) to it". In the case below it would translate _derived_ variable to `112;200;280;world`, because **100 + 12 = 112**, zero does nothing and **300 + (-20) = 280**.
+Note that these variables are something entirely different than conversation variables. Global ones use `$` characters and conversation ones use `%` characters. The former is resolved before the instruction string is parsed while the latter is resolved when the quests are running, usually on a per-player basis.
 
     variables:
-      beton: 100;200;300;world
-      derived: $beton$->(12,0,-20)
+      village_location: 100;200;300;world
+      village_name: Concrete
 
 ## Canceling quests
 
@@ -194,7 +212,21 @@ You can control behavior of the journal in _config.yml_ file, in `journal` secti
 
 You can control colors in the journal in `journal_colors` section in _config.yml_: `date` is a color of date of every entry, `line` is a color of lines separating entries and `text` is just a color of a text. You need to use standard color codes without `&` (eg. `'4'` for dark red).
 
-You can also add a main page to the journal. It's a list of strings, which will show only if specified conditions are met. You can specify them in the _main.yml_ file, in the `journal_main_page` section. Each string can have text in different languages, list of conditions separated by commas (these must be met for the string to show in the journal) and `priority`, which controls the order of strings. You can use conversation variables in the texts, but they will only be updated when the player gets his journal with the **/journal** command. Color codes are supported.
+You can also add a main page to the journal. It's a list of texts, which will show only if specified conditions are met. You can define them in the _main.yml_ file, in the `journal_main_page` section:
+
+```
+journal_main_page:
+  title:
+    priority: 1
+    text:
+      en: '&eThe Journal'
+      pl: '&eDziennik'
+    conditions: 'quest_started,!quest_completed'
+```
+
+Each string can have text in different languages, list of conditions separated by commas (these must be met for the text to show in the journal) and `priority`, which controls the order of texts. You can use conversation variables in the texts, but they will only be updated when the player gets his journal with the **/journal** command. Color codes are supported.
+
+If you want your main page take a separate page (so entries will be displayed on next free page), set `full_main_page` in _config.yml_ to "true".
 
 ## Tags
 
@@ -218,49 +250,166 @@ Place somewhere a block of stained clay, no matter the color. Then place a head 
 
 ## Items
 
-If you want to use items in Give and Take events or Item and Hand conditions you must define them in items.yml file. This assures you that they will be exactly the same items. You can add them to this file in two ways:
+Items in BetonQuest are defined in _items.yml_ file. Each item has an instruction string, similarly to events, conditions etc. Basic syntax is very simple:
 
-1. Using the command `/q item <pack>.<itemID>`. It will take the item you are holding in hand and put it into items.yml inside <pack> package under `<itemID>` name. Easy and fast.
+    item: MATERIAL other arguments...
 
-2. Manually. Add a new line to items.yml and type there item's ID followed by a colon and space. Now the first thing you need to do is insert item's type. You can find available types [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html). That's all you need for an item. Now there are some arguments you can add to make it better:
-    * `data:` is the data value (eg. for different wool colors). It should be followed by an integer. Default value is 0, so in most cases you can omit it.
-    * `name` is item's display name. All spaces should be replaced by `_`.
-    * `lore:` is item's lore. Spaces follow the same rules as in name, and new lines are added by a semicolon.
-    * `enchants:` is a list of enchants separated by command. Each enchantment has two values separated by a colon: name and level. All names can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html). Example of two enchantments is `enchants:DAMAGE_ALL:3,KNOCKBACK:2`.
-    * If the item is a written book you can also add `title:`, `author:` and `text:`. Spaces should be replaced by `_`, as always. The text can be divided to pages with `|` character and you can add new lines with `\n`.
-    * If the item is a potion then you can add `effects:`, where all effects are separated by commas and are build like that: `EFFECT_NAME:X:Y` where list of available effect names is [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html), `X` is potion's power (1 is 1, not 2) and `Y` is duration in seconds (not ticks).
-	* If the item is a leather armor part, you can specify color of it by adding `color:` with an integer. The integer can be easily generated with [this tool](http://www.shodor.org/stella2java/rgbint.html). If you need to get the color of a dye, just save a dyed armor to config via **/q item name** and see the exact result.
-	* If the item is a player's head, you can specify it's owner by adding `owner:` followed by owner's name, for example `owner:Notch`. This won't work if the head is not `data: 3`!
-	* If the item is an enchanted book just specify normal enchantments, they will be automatically applied to it as stored enchantments.
+The `MATERIAL` is a type of the item, as taken from [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html). It doesn't have to be all in uppercase. Other arguments specify data like name of the item, lore, enchantments or potion effects. There are two categories of these arguments: the ones you can apply to every item and type specific arguments. Examples would be name (for every item type) and text (only in books).
 
-Sometimes you will want to target everything with your item, for example check if the player has any diamond sword (you don't want to let him go on a dangerous quest without proper equipment). Sometimes however you will want to target some specific simple item. Imagine a player has to bring a standard diamond sword to someone, so it can be enchanted with powerful magic. But he also carries his own, private _Diamond Sword of Beton and Destruction_. You don't want to just take _any_ diamond sword from him, as it could potentially remove his "private" sword. This is when `none` tag becomes useful.
+Every argument is used in two ways: when creating an item and when checking if some existing item matches the instruction. The first case is pretty straightforward - BetonQuest takes all data you specified and creates an item, simple as that. Second case is more complicated. You can require some property of the item to exist, other not to exist, or skip this property check altogether. You can also accept an item only if some value (like enchantment level) is greater/less than _x_.
 
-If you want to target only item without any enchantments, or without a name (or potion without effects etc.), you should define it as `enchants:none` or `name:none` etc. The item will behave as usual, but targeting it with conditions and events will have special behavior.
+These are arguments that can be applied to every item:
 
-Items cannot be translated, because it's not possible to track your every item and change it's metadata everytime you change the language. Sorry.
+- `name` - the display name of the item. All underscores will be replaced with spaces and you can use `&` color codes. If you want to specifically say that the item must not have any name, use `none` keyword.
 
-**Important note about books in 1.8 version of Minecraft**
+- `lore` - text under the item's name. Default styling of lore is purple and italic. All underscores will be replaced with spaces and you can use `&` color codes. To make a new line use `;` character. If you require the item not to have lore at all, use `none` keyword. By default lore will match only if all lines are exactly the same. If you want to accept all items which contain specified lines (and/or more lines), add `lore-containing` argument to the instruction string.
 
-It seems that some servers are adding `§0` at the end of every line when plugins generate books. It's usually no big deal, as this color code just resets the formating back to black color, but it can break item conditions (the item saved to configuration isn't the same as the one you've got with an event). Because of that I suggest you do the following to ensure that both books (the one in your hand and the other one in configuration) are identical:
+- `data` - data value of the item. An example of this would be different wool colors or damage of a pickaxe. You can require an exact value by specifying a number, or a value greater/less (and equal) than specified by adding `+`/`-` character at the end of the number.
 
-1. Obtain a desired book (for example by writing it)
-2. Save it with `/q item book` (or any other name, it doesn't matter for this example)
-3. Get it by an event (`give book`)
-4. Save the book you've just got again under the same name
-5. Get the book again with the same event as before
-6. That book will be identical as the one in configuration
+- `enchants` - a list of enchantments and their levels. Each enchantment consists of these things, separated by colons:
+    - [name](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)
+    - level (a positive number)
+    
+    For example `damage_all:3` is _Sharpness III_. You can specify additional enchantments by separating them with commas.
+    
+    You can require the item not to have any enchantments by using `none` keyword. You can also add `+`/`-` character to the enchantment level to make the check require levels greater/less (and equal) than specified. If you don't care about the level, replace the number with a question mark.
+    
+    By default all specified enchantments are required. If you want to check if the item contains a matching enchantment (and/or more enchants), add `enchants-containing` argument to the instruction string. Each specified enchantment will be required on the item by default unless you prefix its name with `none-`, for example `none-knockback` means that the item must not have any knockback enchantment. **Do not use `none-` prefix unless you're using `enchants-containing` argument**, it doesn't make any sense and will break the check!
 
-I am very sorry for the inconvenience, but removing those `§0`s automaticly could cause problems with formatting done by the user. I'm not going to risk that.
+- `unbreakable` - this makes the item unbreakable. You can specify it either as `unbreakable` or `unbreakable:true` to require an item to be unbreakable. If you want to check if the item is breakable, use `unbreakable:false`.
 
 **Examples**:
 
-    sword: 'DIAMOND_SWORD data:0 name:Slasher lore:Very_powerful;Forged_by_Endermen
-      enchants:DAMAGE_ALL:5,KNOCKBACK:2'
-    potion: 'POTION name:Poison lore:Will_kill_you_in_10_secods_flat effects:HARM:10:0'
-    book: 'WRITTEN_BOOK title:Book_about_everything author:Notch
-      text:The_text_goes_here.|This_is_on_the_new_page.\nAnd_this_is_one_line_below.'
+```
+name:&4Sword_made_of_Holy_Concrete
+name:none
+lore:&cOnly_this_sword_can_kill_the_Lord_Ruler
+lore:&2Quest_Item lore-containing
+lore:none
+data:5
+data:500-
+enchants:damage_all:3+,none-knockback
+enchants:power:? enchants-containing
+enchants:none
+unbreakable
+unbreakable:false
+```
 
-_Note that YAML allows line breaking._
+These are the arguments that can be applied only to specific item types:
+
+### Books
+
+_This applies to a written book and a book and quill._
+
+- `title` - the title of a book. All underscores will be replaced with spaces and you can use `&` color codes. If you want to specifically say that the book must not have any title, use `none` keyword.
+
+- `author` - the author of a book. All underscores will be replaced with spaces, you cannot use color codes here. If you want to specifically say that the book must not have any author, use `none` keyword.
+
+- `text` - the text of the book. All underscores will be replaced with spaces and you can use `&` color codes. The text will wrap to the next page if amount of characters exceeds `journal.chars_per_page` setting in _config.yml_. If you want to manually wrap the page, use `|` character. To go to new line use `\n`. Keep in mind that you can't use any spaces here, you must only use underscores (`_`). This needs to be a single argument, even if it's really long. If you don't want the book to have any text, use `none` keyword instead.
+
+**Examples**:
+
+```
+title:Malleus_Maleficarum
+author:&eGallus_Anonymus
+text:Lorem_ipsum_dolor_sit_amet,\nconsectetur_adipiscing_elit.|Pellentesque_ligula_urna(...)
+```
+
+### Potions
+
+_This applies to potions, splash potions and lingering potions._
+
+- `type` - type of a potion. Here's [the list](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionType.html) of possible types. Do not mistake this for a custom effect, this argument corresponds to the default vanilla potion types.
+
+- `extended` - extended property of the potion (you can achieve it in-game by adding redstone). It can be specified as `extended` or `extended:true`. If you want to check the potion that is NOT extended, use `upgraded:false`.
+
+- `upgraded` - upgraded property of the potion (you can achieve it in-game by adding glowstone). It can be specified as `upgraded` or `upgraded:true`. If you want to check the potion that is NOT upgraded, use `upgraded:false`.
+
+- `effects` - a list of custom effects. These are independent of the potion type. The effects must be separated by commas. Each effect consists of these things, separated by colons:
+
+    - [type](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html) (this is different stuff that the link above!)
+    - power
+    - duration (in seconds)
+    
+    An example would be `WITHER:2:30`, which is a wither effect of level 2 for 30 seconds.
+
+    If you want to target only potions without custom effects, use `none` keyword. You can target potions with level and time greater/less (and equal) than specified with `+`/`-` character after the number. If you don't care about the level/time, you can replace them with question mark.
+    
+    By default all specified effects are required. If you want to check if the potion contains these effects among others, add `effects-containing` argument to the instruction string. Now if you want to make sure the potion doesn't contain a specific effect, prefix the effect name with `none-`. **Don't use that prefix unless you're also using `effects-containing` argument**, it doesn't make any sense and it will break the check.
+
+**Examples**:
+
+```
+type:instant_heal
+extended
+upgraded:false
+effects:poison:1+:?,slow:?:45-
+effects:none-weakness,invisibility:?:? effects-containing
+```
+
+### Heads
+
+_This applies to human heads._
+
+- `owner` - this is the name of the head owner. It will **not** use color codes nor replace underscores with spaces. If you want to check for heads without any owner, use `none` keyword.
+
+**Examples**:
+
+```
+owner:Co0sh
+owner:none
+```
+
+### Leather armor
+
+_This applies to all parts of leather armor._
+
+- `color` - this is the color of the armor piece. It can be either one of [these values](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html), a hexadecimal RGB value prefixed with `#` character or its decimal representation without the prefix. You can also check if the armor piece doesn't have any color with `none` keyword.
+
+**Examples**:
+
+```
+color:light_blue
+color:#ff00ff
+color:none
+```
+
+### Fireworks
+
+_This applies to fireworks._
+
+- `firework` - this is a list of effects of the firework rocket. They are separated by commas. Each effect consists of these things separated by colons:
+
+    - [effect type](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/FireworkEffect.Type.html)
+    - a list of main colors (refer to leather armor colors above for syntax) separated by semicolons
+    - a list of fade colors
+    - `true`/`false` keyword for trail effect
+    - `true`/`false` keyword for flicker.
+
+    Note the separation characters, this is important: commas separate effects, colons separate effect properties, semicolons separate colors.
+    
+    If you want to target fireworks without any effects, use `none` keyword. If you want to target any effect type, use question mark instead of the effect name. If you don't want the effect to have any main/fade colors, use `none` keyword in the place of colors. If you don't care about main/fade colors, use question marks in that place. If you don't care about trail/flicker effect, use question marks instead of `true`/`false` keyword.
+    
+    By default the check will require all specified effects to be present on the firework. You can check if the firework contains specified effects among others by adding `firework-containing` argument to the instruction string. To match the item which must not have an effect, prefix the effect name with `none-` keyword. **Don't use that prefix unless you're also using `firework-containing` argument**, it doesn't make any sense and will break the check.
+
+- `power` - flight duration of the firework, in levels. You can use `+`/`-` character to target greater/less (and equal) levels.
+
+**Examples**:
+
+```
+firework:ball:red;white:green;blue:true:true,ball_large:green;yellow:pink;black:false:false
+firework:burst:?:none:?:? firework-containing
+firework:none-creeper firework-containing
+firework:none
+power:3
+power:2+
+```
+
+### Firework charges
+
+_This applies to firework charges._
+
+- `firework` - this is almost the same as fireworks. You can only specify a single effect and the `power` argument has no effects.
 
 ## Backpack
 

@@ -6,7 +6,7 @@
 * **/backpack** - opens the backpack
 * **/q** - lists all available admin commands
 * **/q reload** - reloads the plugin
-* **/q objectives {playerName} [list/add/del] [instruction]** - shows player's currently active objectives
+* **/q objectives {playerName} [list/add/del/complete] [instruction]** - shows player's currently active objectives
 * **/q tags {playerName} [list/add/del] [tag]** - lists all player's tags
 * **/q points {playerName} [list/add/del] [category] [amount]** - lists all player's points in all categories
 * **/q journal {playerName} [list/add/del] [package.pointer] [date]** - lists 
@@ -61,13 +61,15 @@ Tags subcommand allows you to easily list and modify tags. '`/q tags Beton`' wou
 
 Points subcommand is similar - listing points is done the same way. Adding points to a category looks like that: '`/q points Beton add reputation 20`' (adding 20 points to "reputation" category). You can also subtract points with negative amounts. Removing the whole point category can be achieved by '`/q points Beton del reputation`'.
 
-Journal subcommand works in the same way as those two above. Adding and removing looks like `/q journal Beton add default.wood_started` (or `del`), and you can also specify the date of entry when adding it, by appending date written like this: `23.04.2014_16:52` at the end of the command. Note that there is `_` character instead of space! Name of the entry must be prefixed with a package name, because commands don't belong to any package.
+Journal subcommand works in the same way as those two above. Adding and removing looks like `/q journal Beton add default.wood_started` (or `del`), and you can also specify the date of entry when adding it, by appending date written like this: `23.04.2014_16:52` at the end of the command. Note that there is `_` character instead of space!
 
-Objective subcommand allows you to list all active objectives (shown as their labels) of the player. It can also directly add or cancel objectives using instruction strings. Remember to always prefix all events/conditions with package names if using command! If you want to add objective defined in _events.yml_ just use event subcommand.
+Objective subcommand allows you to list all active objectives (shown as their labels) of the player. It can also directly add or cancel objectives using instruction strings. You can also complete the objective for the player using `complete` argument - it will run all events and remove the objective.
 
-Running events for online players can be done with event argument: '`/q event Beton default.give_emeralds`' would run "give_emeralds" for player Beton (if he's online) from "default" package. There is also condition argument for checking conditions, for example '`/q condition Beton default.has_food`'. Events and conditions need to be defined in their files, this command doesn't accept raw instructions. You can skip package name, the plugin will assume you're reffering to package specified in `default_package` option in _config.yml_ file.
+Running events for online players can be done with event argument: '`/q event Beton give_emeralds`' would run "give_emeralds" for player Beton (if he's online) from default package (not necessarily "default" but rather the default one specified in _config.yml_). If you want to run a static event, replace player's name with `-`.
 
-If you need to create for example "Nettlebane" quest item, just hold it in your hand and type '`/q item default.nettlebane`'. It will copy the item you're holding into the _items.yml_ file and save it there with the name you specified (in this case "nettlebane"). You can skip the package name here as well.
+There is also condition argument for checking conditions, for example '`/q condition Beton has_food`'. Events and conditions need to be defined in their files, this command doesn't accept raw instructions. You can skip package name, the plugin will assume you're reffering to package specified in `default_package` option in _config.yml_ file.
+
+If you need to create for example "Nettlebane" quest item, just hold it in your hand and type '`/q item nettlebane`'. It will copy the item you're holding into the _items.yml_ file and save it there with the name you specified (in this case "nettlebane"). You can skip the package name here as well.
 
 The '`/q give package.item`' command will simply give you specified item.
 
