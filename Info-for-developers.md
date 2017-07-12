@@ -22,7 +22,7 @@ And if you're using Maven simply add this to your _pom.xml_:
         <dependency>
             <groupId>pl.betoncraft.betonquest</groupId>
             <artifactId>BetonQuest</artifactId>
-            <version>1.8.5</version>
+            <version>1.9</version>
         </dependency>
     </dependencies>
 
