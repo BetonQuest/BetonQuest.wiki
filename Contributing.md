@@ -19,8 +19,8 @@ I love to see this plugin used by people from other countries. I would be happy 
 If you know Java and Bukkit you can take some issue and create pull request. Just let me know and remember these few things:
 
 * The contributed code should be well tested and fully working.
-* Use only tabs for indentation.
-* Wrap your code at 120th column (most of the code should be wrapped).
+* Use [this formatter](https://gist.github.com/Co0sh/18ecc7bada3dbab563d2240e9decef2e) (Eclipse).
+* Wrap your code at 120th column.
 * Comment everything so the code is easy to understand for everyone.
 * Use block comments to document classes, methods and fields.
 
