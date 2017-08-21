@@ -16,7 +16,7 @@ It's a very simple variable. It's replaced by the name of the NPC in player's la
 
 Using this variable you can display a property of an objective. The first argument is an ID of the objective as defined in _objectives.yml_ (not the type). Make sure that the player has this objective active or it will be replaced with nothing (""). Second argument is the name of a property you want to display. All properties are described in "Objectives List" chapter.
 
-**Example**: `%objective.kill_zombies.left%`
+**Example**: `%objective.kill_zombies.left:20%`
 
 ## Point: `point`
 
