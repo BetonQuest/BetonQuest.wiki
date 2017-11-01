@@ -4,6 +4,12 @@ If you have any questions please read it first. It's very likely that it has bee
 
 ***
 
+**Q**: _It says "`Error in 'package.conversation' conversation: NPC option start points to yes player option, but it does not exist`" and the option `yes` is clearly there!_
+
+**A**: `yes` and `no` are reserved YAML boolean keywords, so you can't use them as option names. Try something else, like `yess` or `nope`.
+
+***
+
 **Q**: _I updated to 1.9 version and I'm getting a lot of errors in the console._
 
 **A**: Unless these are stack traces ([that impossible to understand code stuff](https://blog.jetbrains.com/idea/files/2010/03/screen-shot-2010-03-17-at-100031-am.png)), the errors are correct. Version 1.9 has an improved quest checking mechanism and it can detect more bugs in your setup. Most notably, it detects usage of undefined events, conditions and objectives.
