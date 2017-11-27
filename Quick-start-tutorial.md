@@ -40,10 +40,10 @@ Congratulations, you have just created your first events. Go ahead and do some e
 Open the _conditions.yml_ file and add there a new line:
 
 ```
-foo: location 100;200;300;world;5
+foo: location 100;200;300;world 5
 ```
 
-Can you see how we named the `foo` condition in the same way as the `foo` event? They are not connected in any way. Condition names and event names are separated, so you can give them the same name without any problems. Now let's look at the instruction string. As you can suspect, `location` is a type of the condition. This one means that we'll be checking if the player is near that location (you should change the location to the place where you're standing right now, so you don't have to run around the world). Note that at the end of location argument there is an additional number, `5`. This is the maximum distance you can be away from the location to meet the condition. Alright, save the file and reload the plugin.
+Can you see how we named the `foo` condition in the same way as the `foo` event? They are not connected in any way. Condition names and event names are separated, so you can give them the same name without any problems. Now let's look at the instruction string. As you can suspect, `location` is a type of the condition. This one means that we'll be checking if the player is near that location (you should change the location to the place where you're standing right now, so you don't have to run around the world). Note that there is an additional argument, `5`. This is the maximum distance you can be away from the location to meet the condition. Alright, save the file and reload the plugin.
 
 Now walk to the location you have defined in the condition. Try to stand on the exact block corresponding to that location. Issue **/q c {name} foo** command (`c` is shortcut for `condition`). It should show you "checking condition blah blah blah: **true**". We're focusing on that last word, **true**. This means that you're meeting the condition: you're standing withing 5 block radius of the location. Now move 2 blocks away and issue that command again. You should still be meeting the condition. Walk 4 more blocks away and try now. It should show **false**. You are now outside of that 5 block radius. Get it? Great.
 
