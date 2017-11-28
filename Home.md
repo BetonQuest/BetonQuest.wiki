@@ -6,7 +6,7 @@ BetonQuest is advanced and powerful quests plugin. It offers RPG-style conversat
 
 ## Features
 
-* Minecraft **1.9**, **1.10** **1.11** and **1.12** support
+* Minecraft **1.9**, **1.10**, **1.11** and **1.12** support
 * **Multiple choice conversations** with NPCs using an inventory GUI
 * **Powerful event system**: anything you want can happen anywhere in a quest
 * Even more **powerful condition system**: you can limit whenever something should (or shouldn't) happen
