@@ -3,6 +3,7 @@
 ## Commands
 
 * **/j** - gives the journal
+* **/bc** - opens your compass pointers.
 * **/backpack** - opens the backpack
 * **/q** - lists all available admin commands
 * **/q reload** - reloads the plugin
