@@ -127,12 +127,12 @@ Packages can be nested together in folders. A folder can either contain packages
     └─quests/
       ├─village1/
       │ ├─quest1/
-	  │ │ └─main.yml
+      │ │ └─main.yml
       │ └─quest2/
-	  │   └─main.yml
+      │   └─main.yml
       └─village2/
         └─quest1/
-		  └─main.yml
+          └─main.yml
 ```
 
 contains these packages:
