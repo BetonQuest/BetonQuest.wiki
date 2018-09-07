@@ -68,12 +68,6 @@ Removes items from player’s inventory or backpack (in that order). If the item
 
 **Example**: `take emerald:120,sword`
 
-## Money: `money`
-
-Take or give money from/to player. The amount can be negative or positive, depending on whether money is to be added or deducted. You can also specify `notify` keyword to display a simple message to the player about receiving/loosing money.
-
-**Example**: `money +120 notify`
-
 ## Potion Effect: `effect`
 
 Adds a specified potion effect to player. First argument is potion type. You can find all available types [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html). Second is integer defining how long the effect will last in seconds. Third argument, also integer, defines level of the effect (1 means first level). You can also add `--ambient` parameter to make potion particles appear more invisible (just like beacon effects).
