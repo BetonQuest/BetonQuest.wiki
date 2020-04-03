@@ -1,1 +1,0 @@
-[**Click here to be redirected to the new wiki!**](https://betonquest.github.io/BetonQuest/en/latest/)
